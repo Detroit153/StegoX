@@ -1,29 +1,24 @@
 
-message = input("Enter a message: ")
+from PIL import Image
 
-# Convert text into bytes using UTF-8
-message_bytes = message.encode("utf-8")
 
-print("\nOriginal message:", message)
-print("Encoded bytes:", message_bytes)
+def calculate_capacity(image_path):
 
-# Convert every byte into 8-bit binary
-binary_message = ""
+    img = Image.open(image_path)
 
-for byte in message_bytes:
-    binary_message += format(byte, "08b")
+    width, height = img.size
 
-print("Binary message:", binary_message)
+    total_pixels = width * height
 
-# Convert binary back into bytes
-reconstructed_bytes = bytearray()
+    # Three RGB channels, one bit per channel
+    total_bits = total_pixels * 3
 
-for i in range(0, len(binary_message), 8):
-    byte = binary_message[i:i+8]
-    decimal_value = int(byte, 2)
-    reconstructed_bytes.append(decimal_value)
+    total_bytes = total_bits // 8
 
-# Decode bytes back into text
-reconstructed_message = reconstructed_bytes.decode("utf-8")
+    print("Image dimensions:", width, "x", height)
+    print("Total pixels:", total_pixels)
+    print("Theoretical capacity:", total_bytes, "bytes")
+    print("Capacity in KiB:", round(total_bytes / 1024, 2))
 
-print("Decoded message:", reconstructed_message)
+
+calculate_capacity("samples/test.png")
